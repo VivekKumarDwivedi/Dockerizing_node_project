@@ -1,11 +1,12 @@
 const express = require('express');
+const dotenv = require('dotenv');
+dotenv.config();
 const app = express();
-const port = 3000;
 
 app.get('/home', (req, res) => {
   res.json({ message: 'Welcome to the Home Page' });
 });
 
-app.listen(port, () => {
-  console.log(`Server is running at http://localhost:${port}`);
+app.listen(process.env.PORT, () => {
+  console.log(`Server is running at http://localhost:${process.env.PORT}`);
 });
